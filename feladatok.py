@@ -2,29 +2,27 @@ import random
 
 def elsofeladat():
     szam=0
-    szam=int(input("Adjon meg egy kétjegyű számot: "))
     while szam <10 or szam >99:
-        szam=int(input("Adjon meg egy tényleges kétjegyű számot: "))
+        szam=int(input("Adjon meg egy kétjegyű számot: "))
+        if szam <10 or szam >99:
+            szam=int(input("Adjon meg egy kétjegyű számot: "))
     print("Helyes válasz!")
 
 
 
 
 def masodikfeladat():
-    i=0
+    neg=0
+    cv=0
     szamok=[]
-    while i <10:
+    while(cv!=10):
         szamok.append(random.randint(-30,5))
-    i= i+1
-    print("Generalt szamok:",szamok)
+        if szamok[cv]<0:
+            neg+=1
+        cv+=1
+    print(f"A legenált számok:  {szamok}")
+    print(f"Ennyi negatív szám van: {neg}")
 
-    db=0
-    j=0
-    while j<len(szamok):
-        if szamok[j] <0:
-            db=db +1
-        j=j +1
-    print("A számok között", db, "db negativ szam van!")
 
 
 def harmasfeladat():
@@ -33,16 +31,16 @@ def harmasfeladat():
     while i >=0:
         print(szoveg[i], end="")
         i=i -1
-print("")
+    print(" ")
 
 
 
 
 def negyesfeladat():
-    nev=input("Adj meg egy nevet")
+    nev=input(f"Adj meg egy nevet: ")
     nevek=[]
     while(nev!="@"):
-        nev=input("Adj meg egy nevet: ")
+        nev=input("\nAdj meg egy nevet: ")
         nevek.append(nev)
     print(f"Ennyi nevet adtal meg: {len(nevek)}")
 
@@ -58,4 +56,7 @@ def otodikfeladat():
         if len(szavak[i]) ==5:
             db=db +1
         i=i+1
+    print(szavak)
     print("A listában", db, "darab 5 betű szó van")
+
+
